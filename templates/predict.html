@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Churn prediction{% endblock %}
+{% block crumb %}Churn prediction{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><div class="eyebrow">MACHINE LEARNING WORKSPACE</div><h1>Customer churn prediction</h1><p class="lead">Enter a customer profile to estimate whether they may leave the service.</p></div><span class="data-badge"><i></i> Random Forest</span></div>
+<div class="prediction-layout">
+  <section class="panel form-panel">
+    <div class="form-intro"><div class="form-step">01</div><div><h3>Customer profile</h3><p>Fields marked with * are required. Use values consistent with your training data.</p></div></div>
+    <form method="POST" action="{{ url_for('predict') }}" id="predictionForm">
+      <div class="form-section-title">Location details <span>01 / 03</span></div>
+      <div class="form-grid three">
+        <label>Country *<input name="country" required value="{{ customer.Country if customer else 'United States' }}" placeholder="United States"></label>
+        <label>State *<input name="state" required value="{{ customer.State if customer else 'California' }}" placeholder="California"></label>
+        <label>City *<input name="city" required value="{{ customer.City if customer else 'Los Angeles' }}" placeholder="Los Angeles"></label>
+      </div>
+      <div class="form-section-title">Customer attributes <span>02 / 03</span></div>
+      <div class="form-grid two">
+        <label>Gender<select name="gender"><option {% if not customer or customer.Gender == 'Male' %}selected{% endif %}>Male</option><option {% if customer and customer.Gender == 'Female' %}selected{% endif %}>Female</option></select></label>
+        <label>Senior citizen<select name="senior"><option {% if not customer or customer['Senior Citizen'] == 'No' %}selected{% endif %}>No</option><option {% if customer and customer['Senior Citizen'] == 'Yes' %}selected{% endif %}>Yes</option></select></label>
+        <label>Dependents<select name="dependents"><option {% if not customer or customer.Dependents == 'No' %}selected{% endif %}>No</option><option {% if customer and customer.Dependents == 'Yes' %}selected{% endif %}>Yes</option></select></label>
+        <label>Tenure (months) *<input type="number" name="tenure" min="0" max="100" required value="{{ customer['Tenure Months'] if customer else '12' }}"></label>
+      </div>
+      <div class="form-section-title">Services & billing <span>03 / 03</span></div>
+      <div class="form-grid two">
+        <label>Streaming TV<select name="tv"><option>No internet service</option><option selected>Yes</option><option>No</option></select></label>
+        <label>Streaming movies<select name="movies"><option>No internet service</option><option selected>Yes</option><option>No</option></select></label>
+        <label>Payment method<select name="payment"><option>Electronic check</option><option>Mailed check</option><option>Bank transfer (automatic)</option><option>Credit card (automatic)</option></select></label>
+        <label>Monthly charges ($) *<input type="number" name="monthly" min="0" step="0.01" required value="{{ customer['Monthly Charges'] if customer else '75.50' }}"></label>
+        <label class="full-field">Total charges ($) *<input type="number" name="total" min="0" step="0.01" required value="{{ customer['Total Charges'] if customer else '906.00' }}"></label>
+      </div>
+      <div class="form-bottom"><span><span class="secure-icon">⌑</span> Your inputs are processed by this local app.</span><button class="btn btn-primary" type="submit">Generate prediction <span>→</span></button></div>
+    </form>
+  </section>
+  <aside class="prediction-side">
+    {% if prediction %}
+      <div class="result-card {% if is_churn %}risk{% else %}safe{% endif %}">
+        <div class="result-top"><span class="result-icon">{% if is_churn %}↗{% else %}✓{% endif %}</span><span class="result-tag">{% if is_churn %}ATTENTION{% else %}LOWER RISK{% endif %}</span></div>
+        <p class="result-label">Prediction result</p><h2>{{ prediction }}</h2>
+        {% if churn_probability is not none %}<div class="probability-row"><span>Estimated churn probability</span><strong>{{ churn_probability }}%</strong></div><div class="progress"><span style="width:{{ churn_probability }}%"></span></div>{% endif %}
+        <p class="result-disclaimer">This is a model estimate, not a guarantee. Review the model's validation metrics before using it to make customer-level decisions.</p>
+        <button class="btn btn-secondary full-btn" type="button" onclick="window.print()">Print result</button>
+      </div>
+    {% else %}
+      <div class="side-guide"><div class="guide-illustration"><div class="guide-circle">✳</div><span class="guide-spark spark-one">✦</span><span class="guide-spark spark-two">+</span></div><h3>Make the next move data-informed</h3><p>The model compares the supplied profile with patterns learned from historical customer records.</p><div class="guide-point"><span>1</span><div><strong>Complete the profile</strong><small>Use accurate and realistic customer values.</small></div></div><div class="guide-point"><span>2</span><div><strong>Generate the estimate</strong><small>The trained pipeline returns a class prediction.</small></div></div><div class="guide-point"><span>3</span><div><strong>Choose a response carefully</strong><small>Combine the score with customer context.</small></div></div></div>
+    {% endif %}
+    <div class="mini-tip"><span>✧</span><div><strong>Model tip</strong><p>Unseen city or state values may be handled by the encoder, but a prediction is only meaningful when input features match the training schema.</p></div></div>
+  </aside>
+</div>
+{% endblock %}

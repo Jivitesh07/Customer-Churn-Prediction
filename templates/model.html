@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Model & methodology{% endblock %}
+{% block crumb %}Model & methodology{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><div class="eyebrow">TECHNICAL OVERVIEW</div><h1>Model & methodology</h1><p class="lead">A transparent overview of the customer churn machine-learning workflow.</p></div><span class="data-badge {% if model_loaded %}good{% else %}warn{% endif %}"><i></i>{% if model_loaded %}Model file loaded{% else %}Model file unavailable{% endif %}</span></div>
+<div class="pipeline">
+  <div class="pipeline-step"><span>01</span><div class="pipeline-icon blue-bg">▤</div><h3>Prepare data</h3><p>Clean column names, handle missing values, and remove duplicate records.</p></div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step"><span>02</span><div class="pipeline-icon purple-bg">⌘</div><h3>Preprocess</h3><p>One-hot encode categorical fields and pass numerical features through.</p></div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step"><span>03</span><div class="pipeline-icon mint-bg">◈</div><h3>Train model</h3><p>Fit a Random Forest classifier with a stratified train/test split.</p></div><div class="pipeline-arrow">→</div>
+  <div class="pipeline-step"><span>04</span><div class="pipeline-icon amber-bg">✳</div><h3>Predict</h3><p>Send a customer row through the saved preprocessing and model pipeline.</p></div>
+</div>
+<div class="two-col">
+  <article class="panel"><div class="panel-heading"><div><h3>Model configuration</h3><p>Settings shown in the supplied training script</p></div></div><div class="detail-list"><div><span>Algorithm</span><strong>Random Forest Classifier</strong></div><div><span>Number of trees</span><strong>500</strong></div><div><span>Maximum depth</span><strong>15</strong></div><div><span>Minimum leaf samples</span><strong>2</strong></div><div><span>Class weighting</span><strong>Balanced</strong></div><div><span>Test split</span><strong>20% · stratified</strong></div></div></article>
+  <article class="panel"><div class="panel-heading"><div><h3>What to validate</h3><p>Do not rely on accuracy alone</p></div></div><ul class="check-list"><li><span>✓</span><div><strong>ROC-AUC</strong><small>How well the model ranks churn vs. non-churn.</small></div></li><li><span>✓</span><div><strong>Precision and recall</strong><small>Whether flagged customers are relevant and how many churners are found.</small></div></li><li><span>✓</span><div><strong>Confusion matrix</strong><small>Inspect false positives and false negatives.</small></div></li><li><span>✓</span><div><strong>Probability calibration</strong><small>Check whether predicted probabilities match observed outcomes.</small></div></li></ul></article>
+</div>
+{% if not model_loaded %}<div class="flash error">Model load error: {{ model_error }}. Put churn_model.pkl in the same folder as api.py.</div>{% endif %}
+<div class="note-banner warning-banner"><span class="note-symbol">!</span><div><strong>Important schema check</strong><p>The prediction form supplies 12 features. Your original training script uses every remaining column in the dataset, which may include additional fields. The form and training feature list must match exactly. The included updated Index.py shows how to train on the same 12 fields.</p></div></div>
+{% endblock %}

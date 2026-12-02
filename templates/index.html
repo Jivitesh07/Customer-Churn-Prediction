@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block crumb %}Overview{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div><div class="eyebrow"><span class="eyebrow-line"></span> CUSTOMER RETENTION ANALYTICS</div><h1>Know who might leave.<br><span>Act before they do.</span></h1><p class="lead">Turn customer data into clearer retention decisions with churn analytics and machine-learning predictions.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="{{ url_for('predict') }}">✳ &nbsp; Predict customer churn <span>→</span></a><a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Explore analytics</a></div>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-core"><span>↗</span><small>RETENTION</small><strong>+ insights</strong></div><div class="float-chip chip-a"><span class="chip-icon purple">↗</span><div><small>Customer signals</small><strong>Find patterns</strong></div></div><div class="float-chip chip-b"><span class="chip-icon green">✓</span><div><small>Decision support</small><strong>Act with context</strong></div></div></div>
+</section>
+<section class="section-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Customer health snapshot</h2><p>Illustrative overview metrics from the project dataset. Recalculate these from your current data before using them in a business report.</p></div><a class="text-link" href="{{ url_for('dashboard') }}">View dashboard <span>→</span></a></section>
+<div class="metric-grid">
+  <article class="metric-card"><div class="metric-top"><span>Total customers</span><span class="metric-icon blue">♙</span></div><strong>7,043</strong><div class="metric-foot"><span class="muted">Customer records</span><span class="mini-bar"><i style="width:82%"></i></span></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Churned customers</span><span class="metric-icon rose">↘</span></div><strong>1,869</strong><div class="metric-foot"><span class="trend-down">26.7%</span><span class="muted">of all customers</span></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Customers retained</span><span class="metric-icon green">✓</span></div><strong>5,174</strong><div class="metric-foot"><span class="trend-up">73.3%</span><span class="muted">did not churn</span></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Analysis approach</span><span class="metric-icon violet">◈</span></div><strong class="metric-word">Random Forest</strong><div class="metric-foot"><span class="muted">Supervised ML model</span><span class="tiny-tag">CLASSIFICATION</span></div></article>
+</div>
+<section class="content-grid">
+  <article class="panel chart-panel"><div class="panel-heading"><div><h3>Customer churn distribution</h3><p>High-level view of retained vs. churned customers</p></div><span class="panel-menu">•••</span></div><div class="chart-wrap chart-doughnut"><canvas id="overviewChart"></canvas><div class="chart-center"><strong>26.7%</strong><span>churn rate</span></div></div><div class="legend-row"><span><i class="legend-dot blue-dot"></i> Stayed <b>73.3%</b></span><span><i class="legend-dot violet-dot"></i> Churned <b>26.7%</b></span></div></article>
+  <article class="panel action-panel"><div class="panel-heading"><div><h3>Start exploring</h3><p>Choose a workflow to continue</p></div></div>
+    <a class="action-row" href="{{ url_for('predict') }}"><span class="action-icon purple-bg">✳</span><span><strong>Run a prediction</strong><small>Enter a customer's profile and estimate churn risk.</small></span><b>→</b></a>
+    <a class="action-row" href="{{ url_for('insights') }}"><span class="action-icon mint-bg">⌁</span><span><strong>Explore business insights</strong><small>Review practical retention questions and SQL analysis.</small></span><b>→</b></a>
+    <a class="action-row" href="{{ url_for('model_info') }}"><span class="action-icon amber-bg">◈</span><span><strong>Understand the model</strong><small>See the workflow and important model limitations.</small></span><b>→</b></a>
+  </article>
+</section>
+<div class="note-banner"><span class="note-symbol">i</span><div><strong>Important: prediction is decision support, not certainty.</strong><p>Use model output alongside customer context, validated performance metrics, and ethical retention practices. The displayed summary figures are dataset-level examples, not live database queries.</p></div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+const overview = document.getElementById('overviewChart');
+if (overview) new Chart(overview, {type:'doughnut', data:{labels:['Stayed','Churned'],datasets:[{data:[73.3,26.7],backgroundColor:['#5268e8','#9b8af7'],borderWidth:0,hoverOffset:7}]},options:{cutout:'78%',plugins:{legend:{display:false},tooltip:{callbacks:{label:(ctx)=>`${ctx.label}: ${ctx.raw}%`}}},maintainAspectRatio:false}});
+</script>
+{% endblock %}

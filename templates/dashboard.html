@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Analytics dashboard{% endblock %}
+{% block crumb %}Analytics dashboard{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><div class="eyebrow">DATA EXPLORATION</div><h1>Analytics dashboard</h1><p class="lead">A visual starting point for investigating churn patterns and customer segments.</p></div><span class="data-badge"><i></i> Sample project view</span></div>
+<div class="metric-grid compact">
+  <article class="metric-card"><div class="metric-top"><span>Overall churn rate</span><span class="metric-icon rose">↘</span></div><strong>26.7%</strong><div class="metric-foot"><span class="muted">Dataset-level snapshot</span></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Avg. monthly charges</span><span class="metric-icon blue">$</span></div><strong>$64.76</strong><div class="metric-foot"><span class="muted">Illustrative reference</span></div></article>
+  <article class="metric-card"><div class="metric-top"><span>Customers retained</span><span class="metric-icon green">✓</span></div><strong>5,174</strong><div class="metric-foot"><span class="muted">73.3% of records</span></div></article>
+</div>
+<div class="two-col">
+  <article class="panel"><div class="panel-heading"><div><h3>Churn by tenure stage</h3><p>Example pattern to investigate with your SQL output</p></div></div><div class="chart-wrap tall"><canvas id="tenureChart"></canvas></div></article>
+  <article class="panel"><div class="panel-heading"><div><h3>Churn by payment method</h3><p>Illustrative distribution — replace with query results</p></div></div><div class="chart-wrap tall"><canvas id="paymentChart"></canvas></div></article>
+</div>
+<article class="panel table-panel"><div class="panel-heading"><div><h3>Recommended KPI definitions</h3><p>Use consistent definitions across SQL, dashboard, and reports.</p></div></div>
+<table><thead><tr><th>KPI</th><th>Definition</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td><strong>Churn rate</strong></td><td>Churned customers ÷ total customers × 100</td><td>Measures customer loss</td></tr>
+<tr><td><strong>Revenue at risk</strong></td><td>Sum of a chosen revenue measure for churned customers</td><td>Estimates commercial exposure</td></tr>
+<tr><td><strong>Segment churn rate</strong></td><td>Churned customers in segment ÷ all customers in segment</td><td>Enables fair comparisons between segment sizes</td></tr>
+<tr><td><strong>Retention rate</strong></td><td>Customers retained ÷ total customers × 100</td><td>Tracks customer continuity</td></tr>
+</tbody></table></article>
+<div class="note-banner"><span class="note-symbol">!</span><div><strong>Charts are illustrative, not connected to MySQL.</strong><p>The provided SQL file defines useful analyses, but this website does not execute those queries. Connect your database or export real query results before presenting these charts as actual findings.</p></div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+new Chart(document.getElementById('tenureChart'),{type:'bar',data:{labels:['0–12 months','13–24 months','25–48 months','49+ months'],datasets:[{label:'Relative churn signal',data:[88,62,39,22],backgroundColor:['#9b8af7','#7d8cf0','#6578e8','#5268e8'],borderRadius:7,maxBarThickness:42}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#edf0f6'},ticks:{display:false},border:{display:false}}}}});
+new Chart(document.getElementById('paymentChart'),{type:'bar',data:{labels:['Electronic check','Mailed check','Bank transfer','Credit card'],datasets:[{label:'Illustrative churn count',data:[1070,308,258,232],backgroundColor:'#9b8af7',borderRadius:7,maxBarThickness:36}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:'#edf0f6'},border:{display:false}},y:{grid:{display:false},border:{display:false}}}}});
+</script>
+{% endblock %}
